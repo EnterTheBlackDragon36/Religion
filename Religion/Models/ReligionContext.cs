@@ -15,9 +15,7 @@ public partial class ReligionContext : DbContext
         : base(options)
     {
         Configuration = configuration;
-
     }
-
     public IConfiguration Configuration { get; }
     public virtual DbSet<Belief> Beliefs { get; set; }
 
@@ -43,11 +41,8 @@ public partial class ReligionContext : DbContext
     {
         modelBuilder.Entity<Belief>(entity =>
         {
-            entity.HasNoKey();
-
             entity.Property(e => e.BeliefStatement).HasColumnName("Belief_Statement");
             entity.Property(e => e.DateCreated).HasColumnType("datetime");
-            entity.Property(e => e.Id).ValueGeneratedOnAdd();
             entity.Property(e => e.ReligiousGroupId).HasColumnName("Religious_Group_ID");
         });
 

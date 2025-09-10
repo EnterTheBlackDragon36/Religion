@@ -19,14 +19,18 @@ namespace Religion.Controllers
         }
 
         // GET: Leaders
+        [HttpGet]
+        [Route("api/Leaders/Index")]
         public async Task<IActionResult> Index()
         {
               return _context.Leaders != null ? 
-                          View(await _context.Leaders.ToListAsync()) :
+                          Ok(await _context.Leaders.ToListAsync()) :
                           Problem("Entity set 'ReligionContext.Leaders'  is null.");
         }
 
         // GET: Leaders/Details/5
+        [HttpGet]
+        [Route("api/Leaders/Details/{id}")]
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null || _context.Leaders == null)
@@ -41,122 +45,122 @@ namespace Religion.Controllers
                 return NotFound();
             }
 
-            return View(leader);
+            return Ok(leader);
         }
 
-        // GET: Leaders/Create
-        public IActionResult Create()
-        {
-            return View();
-        }
+        //// GET: Leaders/Create
+        //public IActionResult Create()
+        //{
+        //    return View();
+        //}
 
-        // POST: Leaders/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Title,PlacesOfWorship,Location,DateCreated")] Leader leader)
-        {
-            if (ModelState.IsValid)
-            {
-                _context.Add(leader);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
-            }
-            return View(leader);
-        }
+        //// POST: Leaders/Create
+        //// To protect from overposting attacks, enable the specific properties you want to bind to.
+        //// For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        //[HttpPost]
+        //[ValidateAntiForgeryToken]
+        //public async Task<IActionResult> Create([Bind("Id,Title,PlacesOfWorship,Location,DateCreated")] Leader leader)
+        //{
+        //    if (ModelState.IsValid)
+        //    {
+        //        _context.Add(leader);
+        //        await _context.SaveChangesAsync();
+        //        return RedirectToAction(nameof(Index));
+        //    }
+        //    return View(leader);
+        //}
 
-        // GET: Leaders/Edit/5
-        public async Task<IActionResult> Edit(int? id)
-        {
-            if (id == null || _context.Leaders == null)
-            {
-                return NotFound();
-            }
+        //// GET: Leaders/Edit/5
+        //public async Task<IActionResult> Edit(int? id)
+        //{
+        //    if (id == null || _context.Leaders == null)
+        //    {
+        //        return NotFound();
+        //    }
 
-            var leader = await _context.Leaders.FindAsync(id);
-            if (leader == null)
-            {
-                return NotFound();
-            }
-            return View(leader);
-        }
+        //    var leader = await _context.Leaders.FindAsync(id);
+        //    if (leader == null)
+        //    {
+        //        return NotFound();
+        //    }
+        //    return View(leader);
+        //}
 
-        // POST: Leaders/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Title,PlacesOfWorship,Location,DateCreated")] Leader leader)
-        {
-            if (id != leader.Id)
-            {
-                return NotFound();
-            }
+        //// POST: Leaders/Edit/5
+        //// To protect from overposting attacks, enable the specific properties you want to bind to.
+        //// For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        //[HttpPost]
+        //[ValidateAntiForgeryToken]
+        //public async Task<IActionResult> Edit(int id, [Bind("Id,Title,PlacesOfWorship,Location,DateCreated")] Leader leader)
+        //{
+        //    if (id != leader.Id)
+        //    {
+        //        return NotFound();
+        //    }
 
-            if (ModelState.IsValid)
-            {
-                try
-                {
-                    _context.Update(leader);
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!LeaderExists(leader.Id))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                }
-                return RedirectToAction(nameof(Index));
-            }
-            return View(leader);
-        }
+        //    if (ModelState.IsValid)
+        //    {
+        //        try
+        //        {
+        //            _context.Update(leader);
+        //            await _context.SaveChangesAsync();
+        //        }
+        //        catch (DbUpdateConcurrencyException)
+        //        {
+        //            if (!LeaderExists(leader.Id))
+        //            {
+        //                return NotFound();
+        //            }
+        //            else
+        //            {
+        //                throw;
+        //            }
+        //        }
+        //        return RedirectToAction(nameof(Index));
+        //    }
+        //    return View(leader);
+        //}
 
-        // GET: Leaders/Delete/5
-        public async Task<IActionResult> Delete(int? id)
-        {
-            if (id == null || _context.Leaders == null)
-            {
-                return NotFound();
-            }
+        //// GET: Leaders/Delete/5
+        //public async Task<IActionResult> Delete(int? id)
+        //{
+        //    if (id == null || _context.Leaders == null)
+        //    {
+        //        return NotFound();
+        //    }
 
-            var leader = await _context.Leaders
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (leader == null)
-            {
-                return NotFound();
-            }
+        //    var leader = await _context.Leaders
+        //        .FirstOrDefaultAsync(m => m.Id == id);
+        //    if (leader == null)
+        //    {
+        //        return NotFound();
+        //    }
 
-            return View(leader);
-        }
+        //    return View(leader);
+        //}
 
-        // POST: Leaders/Delete/5
-        [HttpPost, ActionName("Delete")]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(int id)
-        {
-            if (_context.Leaders == null)
-            {
-                return Problem("Entity set 'ReligionContext.Leaders'  is null.");
-            }
-            var leader = await _context.Leaders.FindAsync(id);
-            if (leader != null)
-            {
-                _context.Leaders.Remove(leader);
-            }
+        //// POST: Leaders/Delete/5
+        //[HttpPost, ActionName("Delete")]
+        //[ValidateAntiForgeryToken]
+        //public async Task<IActionResult> DeleteConfirmed(int id)
+        //{
+        //    if (_context.Leaders == null)
+        //    {
+        //        return Problem("Entity set 'ReligionContext.Leaders'  is null.");
+        //    }
+        //    var leader = await _context.Leaders.FindAsync(id);
+        //    if (leader != null)
+        //    {
+        //        _context.Leaders.Remove(leader);
+        //    }
             
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
-        }
+        //    await _context.SaveChangesAsync();
+        //    return RedirectToAction(nameof(Index));
+        //}
 
-        private bool LeaderExists(int id)
-        {
-          return (_context.Leaders?.Any(e => e.Id == id)).GetValueOrDefault();
-        }
+        //private bool LeaderExists(int id)
+        //{
+        //  return (_context.Leaders?.Any(e => e.Id == id)).GetValueOrDefault();
+        //}
     }
 }
